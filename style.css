@@ -1,0 +1,63 @@
+/* ------- IGUAL QUE ANTES ------- */
+
+body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: #fff;
+}
+
+.container {
+    padding: 40px;
+    border: 2px solid #000;
+    border-radius: 20px;
+}
+
+.nav {
+    display: flex;
+    gap: 40px;
+    list-style: none;
+    font-size: 18px;
+}
+
+.nav-item {
+    position: relative;
+    cursor: pointer;
+}
+
+/* ------- TOOLTIP AJUSTADO ------- */
+
+.tooltip {
+    position: absolute;
+    top: -50px;               /* antes -60px → ahora más cerca */
+    left: 50%;
+    transform: translateX(-50%) scale(0.9); 
+    background: #000;
+    color: white;
+    padding: 10px 18px;
+    border-radius: 12px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: 0.25s ease;
+}
+
+/* Triángulo */
+.tooltip::after {
+    content: "";
+    position: absolute;
+    bottom: -8px;            /* antes -10px → más pegado */
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 8px;       /* más pequeño para que se vea más centrado */
+    border-style: solid;
+    border-color: #000 transparent transparent transparent;
+}
+
+/* Hover */
+.tooltip-wrapper:hover .tooltip {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+}
